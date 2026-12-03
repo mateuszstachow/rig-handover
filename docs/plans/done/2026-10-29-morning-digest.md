@@ -1,8 +1,9 @@
 ---
 plan: morning-digest
-status: ready
+status: done
 owner: rook
 opened: 2026-10-29
+closed: 2026-12-03
 ---
 
 # Morning digest
@@ -77,3 +78,21 @@ page again with `LANE_MARKER` unset (the banner reads "no marker set") and uploa
 link. Move this plan to `docs/plans/done/` with its issue list.
 
 Done when: the preview link no longer shows the lane marker.
+
+## Issues
+
+| # | Issue | Blocked by | Worker | Closed |
+|---|-------|-----------|--------|--------|
+| 1 | Digest types: DigestRow and readNight signature | — | claude-code · opus-5.5 · default | 2026-12-03 |
+| 2 | Run log reader: readNight | #1 | claude-code · opus-5.5 · default | 2026-12-03 |
+| 3 | Digest page: GET /digest/:night | #1 | claude-code · sonnet-5.5 · default | 2026-12-03 |
+| 4 | Digest JSON: GET /api/digest/:night | #1 | claude-code · sonnet-5.5 · default | 2026-12-03 |
+| 5 | Status board links each night to its digest with counts | #1 | claude-code · sonnet-5.5 · default | 2026-12-03 |
+| 6 | Route tests for the digest page and JSON | #1 | claude-code · sonnet-5.5 · default | 2026-12-03 |
+| 7 | Preview: publish /digest/2026-10-28 and send it to the reviewer | #2–#6 | claude-code · opus-5.5 · default | 2026-12-03 |
+| 8 | Clean up: re-upload the preview without the marker, move the plan to done | #7, review | claude-code · opus-5.5 · default | 2026-12-03 |
+
+Decisions made during the split: `lastError` is the latest error seen for the job; the board's
+ok / retry / fail counts are log lines per status. The preview went to GitHub Pages through
+`.github/workflows/preview.yml` (marker from a repo secret, HTML never committed) and was
+re-uploaded with "no marker set" after the review.
