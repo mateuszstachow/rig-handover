@@ -19,8 +19,18 @@ export function StatusBoard({ status }: { status: Status }) {
         <p class="mute">nothing in runs/</p>
       ) : (
         <ul>
-          {status.nights.map((n) => (
-            <li>{n}</li>
+          {status.nights.map(({ night, lines }) => (
+            <li>
+              <a href={`/digest/${night}`}>{night}</a>
+              {lines ? (
+                <>
+                  {` · ok ${lines.ok} · retry ${lines.retry} · `}
+                  <span class={lines.fail > 0 ? 'warn' : undefined}>fail {lines.fail}</span>
+                </>
+              ) : (
+                ' · —'
+              )}
+            </li>
           ))}
         </ul>
       )}
